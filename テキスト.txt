@@ -1,0 +1,198 @@
+ScratchVM On Scratch Code - SVMSC
+ルール
+()がついているもの以外は全て数とする
+()がついているものは変数などの丸いやつ
+<>は条件
+
+プログラム
+<動き>
+-move-
+move 値
+
+-go-
+go a
+go sprite スプライト名/マウスポインター
+go set xy 値 値
+go set x 値
+go set y 値
+go change y 値
+go change x 値
+go s 秒 a
+go s 秒 sprite スプライト名/マウスポインター
+go s 秒 xy 値 値 
+-direction-
+direction r 値
+direction l 値
+direction set 向き
+direction sprite スプライト名/マウスポインター
+direciton rotation 設定
+
+-other-
+(x)
+(y)
+(direction)
+
+<見た目>
+-say-
+say say 文字
+say think 文字
+say s 秒 say 文字
+say s 秒 think 文字
+
+-costume-
+costume set コスチューム名/ダブルクオーテーションで囲まれている場合コスチューム番号(および変数)
+costume next
+
+-size-
+size set 値
+size change 値
+
+-effect-
+effect エフェクト名 set 値
+effect エフェクト名 change 値
+effect clear
+
+-view-
+view show
+view hide
+
+-layer-
+layer set front/back
+layer change front/back 値
+
+-other-
+(costume number/name)
+(size)
+
+<音>
+-sound-
+sound play 音
+sound start 音
+sound stop
+
+-soundeffect-
+soundeffect set pitch/pan 値
+soundeffect change pitch/pan 値
+soundeffect clear
+
+-volume-
+volume set 値%                //パーセントは不要//
+volume change 値
+(volume)
+
+<イベント>
+-when-   //whenコマンドのみプログラムを始めることができる//
+when flag
+when key キー名
+when thisspriteclick
+when message メッセージ名
+when clonestart
+
+-message-
+message s メッセージ名
+message w メッセージ名
+
+<制御>
+-wait-
+wait 秒
+wait  条件
+
+-repeat-
+repeat 回数{プログラム}
+repeat forever {プログラム}
+repeat 条件 {プログラム}
+
+-if-
+if 条件 {プログラム}
+if 条件 {プログラム} else {プログラム}
+
+-stop-
+stop all/this/unthis
+
+-clone-
+clone c コスチューム名
+clone my
+clone deletethis
+
+<調べる>
+-touch-
+<touch sprite スプライト名>
+<touch color カラーコード>
+<touch color カラーコード　カラーコード>
+
+-distance-
+(distance mouse)
+(distance sprite スプライト名)
+
+-ask-
+ask 質問
+(ask answer)
+
+-key-
+<key キーの文字>
+
+-mouse-
+<mouse push>
+(mouse x)
+(mouse y)
+
+-drag-
+drag mode 1/0
+
+-loud-
+(loud)
+
+-timer-
+(timer)
+time reset
+
+-sensing-
+sensing sprite スプライト名 of x/y/direction,,,,,,,
+sensing backdrop of ,,,,,
+
+-time-
+time current year/month/day/time/minute/second
+time 2000
+
+-online-
+<online>
+
+-username-
+(username)
+
+<演算>
+-operatora-
+(数 + 数)
+( 数 - 数)
+(数 ✳︎ 数) (数 / 数)
+
+//[]をつけて計算の順序を指定することができる、なかったら左から右に計算される
+//例 2×5-3 ÷ 6 ([[2 ＊ 5] - [3 / 6]])//
+//また、[]のなかに()を入れることで変数を入れることができる//
+
+<数 > 数>
+<数 < 数>
+<数 ＝ 数>
+
+//例 2×5-3 ÷ 6 ＝9.5 > 2×5-3 ÷ 12 <[[2 ＊ 5] - [3 / 6]] ＝ 9.5 > ([[2 ＊ 5] - [3 / 12]])}>
+ 
+<<> and <>>
+<<> or <>>
+<<> not>
+
+(() join ())
+(letter () ()) 
+(length ())
+<() contains ()>
+
+(() mod ())
+(() round)
+(() abs/sprt/sin/cos/tan/asin/acos/atan/In/log/e^/10^)
+
+(random 数 数)
+
+<variable>
+-variable-
+(variable 変数名)
+variable set 変数名 値
+varibale change 変数名 値
